@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cute Envelope</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ffd6e7, #ffeef5);
+        font-family: 'Arial', sans-serif;
+        overflow: hidden;
+    }
+
+    .container {
+        text-align: center;
+    }
+
+    .envelope {
+        position: relative;
+        width: 220px;
+        height: 140px;
+        background: #ff8fb1;
+        margin: auto;
+        cursor: pointer;
+        border-radius: 0 0 10px 10px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .flap {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 0;
+        height: 0;
+        border-left: 110px solid transparent;
+        border-right: 110px solid transparent;
+        border-top: 80px solid #ff6f9c;
+        transform-origin: top;
+        transition: transform 0.7s ease;
+        z-index: 2;
+    }
+
+    .letter {
+        position: absolute;
+        left: 10px;
+        top: 10px;
+        width: 200px;
+        height: 120px;
+        background: white;
+        border-radius: 8px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 10px;
+        box-sizing: border-box;
+        transform: translateY(40px);
+        opacity: 0;
+        transition: all 0.8s ease;
+        color: #ff4f88;
+        font-size: 22px;
+        font-weight: bold;
+    }
+
+    .open .flap {
+        transform: rotateX(180deg);
+    }
+
+    .open .letter {
+        transform: translateY(-60px);
+        opacity: 1;
+    }
+
+    .hint {
+        margin-top: 25px;
+        color: #ff4f88;
+        font-size: 18px;
+    }
+
+    .heart {
+        position: absolute;
+        font-size: 24px;
+        animation: float 4s linear infinite;
+        opacity: 0.8;
+    }
+
+    @keyframes float {
+        from {
+            transform: translateY(100vh);
+        }
+        to {
+            transform: translateY(-100px);
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="envelope" onclick="openEnvelope(this)">
+        <div class="flap"></div>
+        <div class="letter">
+            YOU ARE MINE,<br>PLEASE STAY? 💖
+        </div>
+    </div>
+    <div class="hint">💌 Click the envelope 💌</div>
+</div>
+
+<script>
+function openEnvelope(el) {
+    el.classList.toggle("open");
+}
+
+for (let i = 0; i < 15; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 4) + "s";
+    document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
